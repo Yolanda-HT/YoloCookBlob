@@ -19,19 +19,38 @@ with a QR code linking to the live blog page.
 
 ---
 
-## Step 1: Parse the Recipe & Ask Clarifying Questions
+## Step 1: Parse, Scrutinize & Ask Clarifying Questions
 
 Read the recipe details (and inspect any attached/provided picture) from the
-user's message. Before or while drafting, check for any gaps or ambiguities and
-**ask the user concise, helpful questions** if anything is unclear or missing:
+user's message. Before or while drafting, **rigorously scrutinize the recipe
+for ingredient consistency and step correctness**:
 
-- **Yield / servings** (e.g., number of servings, patties, loaves, bars).
+### Ingredient Consistency & Step Correctness Audit
+- **1-to-1 ingredient ↔ step check**: Verify that every ingredient listed in
+  `## 1. Ingredients` is actually used in `## 2. Steps`, and every ingredient
+  referenced in `## 2. Steps` appears in `## 1. Ingredients` with matching
+  names, quantities, and units.
+- **Dietary & substitution consistency**: If the recipe is dairy-free, vegan,
+  gluten-free, etc., ensure the steps use the exact substituted ingredients
+  throughout (e.g., "vegan butter" rather than reverting to "butter").
+- **Yield, scaling & math check**: Cross-check stated yield/servings against
+  ingredient totals and pan/crust counts (e.g., 1 vs. 2 pies, subtotal gram
+  weights).
+- **Step order & culinary correctness**: Verify oven preheat timing and
+  temperature transitions, crust/prep state consistency (e.g., blind-baked vs.
+  chilled, whole vs. chopped), missing sub-steps (e.g., mixing a second filling
+  or cooling before assembling), and realistic bake times / doneness cues.
+- Fix obvious mechanical inconsistencies cleanly, and flag any substantive
+  gaps or judgment calls to the user.
+
+### Clarifying Questions to Ask When Needed
+- **Yield / servings** (e.g., number of servings, patties, loaves, pies).
 - **Category ambiguity** (e.g., `Meals` vs. `Meats`, or which `Baby_Food`
   subcategory: `Carbs`, `Protein`, or `Fiber`).
 - **Missing or vague measurements, temperatures, or cooking times** (e.g., oven
-  temp, pan size, exact quantities).
-- **Special notes or credits** (e.g., tips, substitutions, inspiration/reference
-  links, origin date).
+  temp, pan size, blind-baking, exact quantities).
+- **Special notes or credits** (e.g., brand recommendations, tips,
+  substitutions, inspiration/reference links, origin date).
 - **Photo handling** (if a photo was provided: whether they want only the
   illustrative version embedded or both the original photo and illustration side
   by side).
