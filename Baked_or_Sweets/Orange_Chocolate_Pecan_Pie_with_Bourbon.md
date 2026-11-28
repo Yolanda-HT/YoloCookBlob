@@ -15,8 +15,8 @@
 - Unsalted vegan butter (cold, cut into pieces): 1/2 cup (113g)
 - Ice water: 1/4 cup (60g)
 
-### 1.2 To Toast & Chop
-- Pecans: 2 cups (~200g / 7 oz)
+### 1.2 To Toast
+- Pecan halves: 2 cups (~200g / 7 oz)
 
 ### 1.3 Filling — To Whisk Together
 - Large eggs: 3 (~150g)
@@ -42,9 +42,9 @@
 - On a lightly floured surface, roll out the chilled dough to a 12-inch round. Fit into a 9-inch glass pie plate, trim overhang to 1/2 inch, fold edge under itself, and crimp decoratively. Refrigerate until firm.
 
 ### 2.2 Make the Filling & Bake
-- Preheat oven to 375°F (190°C). Spread pecans on a rimmed baking sheet and toast for about 8 minutes until fragrant; cool slightly and coarsely chop.
+- Preheat oven to 375°F (190°C). Spread pecan halves on a rimmed baking sheet and toast for about 8 minutes until fragrant; cool slightly (leave whole, do not chop).
 - In a large bowl, whisk eggs with dark brown sugar, light corn syrup, melted vegan butter, bourbon, vanilla extract, and 1/2 tsp salt until smoothly blended.
-- Fold in the chopped toasted pecans and chocolate chips until evenly distributed.
+- Fold in the toasted pecan halves and chocolate chips until evenly distributed.
 - Pour the filling into the chilled pie shell.
 - Bake on the bottom shelf of the oven for about 55 minutes, until the center of the pie is set (tent the crust with foil halfway through if the edges brown too quickly). Add the candied orange rind topping at ~30 minutes.
 - Transfer the pie to a wire rack and let cool completely for at least 1 hour before slicing and serving.
