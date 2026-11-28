@@ -641,18 +641,18 @@ def build_card_html(
     color: #6B5B4D;
   }}
   .thumb-wrap {{
-    width: 0.88in;
-    height: 0.88in;
+    width: 0.90in;
+    height: 0.90in;
     flex-shrink: 0;
     border-radius: 8px;
     overflow: hidden;
     border: 1px solid #DFD3C3;
-    background: #F4EDE2;
+    background: #FBF7F0;
   }}
   .thumb-wrap img {{
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
   }}
   .section-label {{
