@@ -31,7 +31,7 @@
 - Semisweet or bittersweet chocolate chips (dairy-free): 3/4 cup (130g)
 
 ### 1.5 Topping
-- Candied orange rind: 1 cup
+- Candied orange rind (in syrup, for softer texture): 1 cup
 
 ## 2. Steps
 
@@ -48,6 +48,10 @@
 - Pour the filling into the chilled pie shell.
 - Bake on the bottom shelf of the oven for about 55 minutes, until the center of the pie is set (tent the crust with foil halfway through if the edges brown too quickly). Add the candied orange rind topping at ~30 minutes.
 - Transfer the pie to a wire rack and let cool completely for at least 1 hour before slicing and serving.
+
+## Note:
+- **Candied orange rind**: Use candied orange rind in syrup for a softer texture.
+- **Crust shortcut**: Either a homemade crust (Steps 2.1) or a store-bought dairy-free 9-inch pie crust works well. When using a store-bought thawed vegan pie crust, blind-bake it at 350°F (175°C) for 10 minutes before filling.
 
 ## References
 - [Food & Wine: Chocolate Pecan Pie with Bourbon](https://www.foodandwine.com/recipes/chocolate-pecan-pie-bourbon)
