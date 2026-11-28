@@ -821,25 +821,70 @@ def find_chrome() -> str:
     )
 
 
-def render_pdf(html_content: str, output_pdf: Path) -> None:
+def render_pdf_and_jpeg(
+    html_content: str, output_pdf: Path, output_jpg: Optional[Path] = None
+) -> None:
     chrome = find_chrome()
     output_pdf.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmpdir:
         html_file = Path(tmpdir) / "card.html"
         html_file.write_text(html_content, encoding="utf-8")
-        cmd = [
+        file_url = f"file://{html_file.resolve()}"
+
+        # 1. Render 5x7 in PDF
+        cmd_pdf = [
             chrome,
             "--headless=new",
             "--disable-gpu",
             "--no-pdf-header-footer",
             f"--print-to-pdf={output_pdf.resolve()}",
-            f"file://{html_file.resolve()}",
+            file_url,
         ]
-        res = subprocess.run(cmd, capture_output=True, text=True)
+        res = subprocess.run(cmd_pdf, capture_output=True, text=True)
         if res.returncode != 0 or not output_pdf.exists():
             raise RuntimeError(
                 f"Chrome PDF rendering failed (rc={res.returncode}): {res.stderr}"
             )
+
+        # 2. Render high-res 5x7 JPEG (480x672 CSS px @ 3x = 1440x2016 px, ~288 DPI)
+        if output_jpg is not None:
+            output_jpg.parent.mkdir(parents=True, exist_ok=True)
+            tmp_png = Path(tmpdir) / "card.png"
+            cmd_png = [
+                chrome,
+                "--headless=new",
+                "--disable-gpu",
+                "--hide-scrollbars",
+                "--window-size=480,672",
+                "--force-device-scale-factor=3",
+                f"--screenshot={tmp_png.resolve()}",
+                file_url,
+            ]
+            res_png = subprocess.run(cmd_png, capture_output=True, text=True)
+            if res_png.returncode != 0 or not tmp_png.exists():
+                raise RuntimeError(
+                    f"Chrome screenshot rendering failed (rc={res_png.returncode}): {res_png.stderr}"
+                )
+            res_jpg = subprocess.run(
+                [
+                    "sips",
+                    "-s",
+                    "format",
+                    "jpeg",
+                    "-s",
+                    "formatOptions",
+                    "92",
+                    str(tmp_png),
+                    "--out",
+                    str(output_jpg.resolve()),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            if res_jpg.returncode != 0 or not output_jpg.exists():
+                raise RuntimeError(
+                    f"JPEG conversion failed (rc={res_jpg.returncode}): {res_jpg.stderr}"
+                )
 
 
 def main() -> int:
@@ -850,6 +895,15 @@ def main() -> int:
     parser.add_argument(
         "--output",
         help="Output PDF path (default: same folder as markdown, <Recipe_Name>_5x7.pdf).",
+    )
+    parser.add_argument(
+        "--jpg-output",
+        help="Output JPEG path (default: same path as PDF with .jpg extension).",
+    )
+    parser.add_argument(
+        "--no-jpg",
+        action="store_true",
+        help="Skip generating the 5x7 JPEG version.",
     )
     parser.add_argument(
         "--url",
@@ -897,6 +951,13 @@ def main() -> int:
     else:
         output_pdf = md_path.parent / f"{md_path.stem}_5x7.pdf"
 
+    if args.no_jpg:
+        output_jpg = None
+    elif args.jpg_output:
+        output_jpg = Path(args.jpg_output).resolve()
+    else:
+        output_jpg = output_pdf.with_suffix(".jpg")
+
     html_content = build_card_html(
         title=parsed["title"],
         meta=parsed["meta"],
@@ -904,8 +965,10 @@ def main() -> int:
         url=url,
         image_path=img_path,
     )
-    render_pdf(html_content, output_pdf)
-    print(f"Generated 5x7 recipe card: {output_pdf}")
+    render_pdf_and_jpeg(html_content, output_pdf, output_jpg)
+    print(f"Generated 5x7 recipe card PDF: {output_pdf}")
+    if output_jpg is not None:
+        print(f"Generated 5x7 recipe card JPEG: {output_jpg}")
     print(f"QR code URL: {url}")
     return 0
 

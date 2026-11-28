@@ -138,7 +138,7 @@ recipe under the matching `#### <Category>` heading inside `## My Recipes`.
 
 ---
 
-## Step 5: Generate the 5×7 Printable Ingredients-Only PDF Card with QR Code
+## Step 5: Generate the 5×7 Printable Ingredients-Only Card (PDF & JPEG) with QR Code
 
 Run the bundled helper script [generate_recipe_card.py](./scripts/generate_recipe_card.py):
 
@@ -153,10 +153,14 @@ What this script does automatically:
 - Derives the full blog recipe URL:
   `https://yolanda-ht.github.io/YoloCookBlob/<Category>/<Recipe_Slug>.html`
   (override with `--url` if needed).
-- Generates a crisp inline SVG QR code pointing to that blog URL.
-- Renders a single-page **5 in × 7 in** (`360 × 504 pt`) photo-printable PDF in
-  the **same folder as the recipe Markdown**:
-  `/Users/yolandatiao/1_Repos/YoloCookBlob/<Category>/<Recipe_Slug>_5x7.pdf`
+- Generates a crisp inline SVG QR code pointing to that blog URL, embedded
+  directly in the ingredients flow under `Scan for Full Recipe & Steps` (no
+  extra footer text).
+- Renders **both** a single-page **5 in × 7 in** (`360 × 504 pt`)
+  photo-printable PDF **and** a high-resolution 5×7 photo JPEG (`1440 × 2016 px`)
+  in the **same folder as the recipe Markdown**:
+  - `/Users/yolandatiao/1_Repos/YoloCookBlob/<Category>/<Recipe_Slug>_5x7.pdf`
+  - `/Users/yolandatiao/1_Repos/YoloCookBlob/<Category>/<Recipe_Slug>_5x7.jpg`
 
 ---
 
@@ -167,15 +171,15 @@ Before finishing, verify:
    recipe name (without `"Illustration"`) as the image alt text, and has valid
    relative image paths.
 2. `index.md` includes the new recipe link under the right category.
-3. The 5×7 PDF card exists in the **same folder as the Markdown**
-   (`<Category>/<Recipe_Slug>_5x7.pdf`). Open it with `read_file` to visually
-   confirm:
+3. Both the 5×7 PDF (`<Category>/<Recipe_Slug>_5x7.pdf`) and 5×7 JPEG
+   (`<Category>/<Recipe_Slug>_5x7.jpg`) exist in the **same folder as the
+   Markdown**. Open the card with `read_file` to visually confirm:
    - Everything fits cleanly on **1 page** with no clipped ingredients.
    - Only ingredients (no steps) appear on the card.
-   - The QR code and blog URL are clearly visible and properly aligned.
+   - The `Yolofoodblob Ingredients Card` header, dish thumbnail, and `Scan for Full Recipe & Steps` QR code are crisp and properly aligned.
 4. **Automatically commit and push** all new/updated files in
    `/Users/yolandatiao/1_Repos/YoloCookBlob` (recipe Markdown, `index.md`,
-   illustration image, and 5×7 PDF card) to the remote repository with a clear
-   commit message (e.g., `Add <Recipe Title> recipe`).
+   illustration image, 5×7 PDF card, and 5×7 JPEG card) to the remote
+   repository with a clear commit message (e.g., `Add <Recipe Title> recipe`).
 5. Summarize the created/updated files with clickable links, report the commit
    and push status, and ask any follow-up questions about the recipe.
