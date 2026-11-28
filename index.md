@@ -58,6 +58,7 @@
 - [Peach Cheesecake Bars](Baked_or_Sweets/Peach_Cheesecake_Bars.md)
 - [Dairy-Free Ube & Pumpkin Pie](Baked_or_Sweets/Dairy_Free_Ube_Pumpkin_Pie.md)
 - [Orange Chocolate Pecan Pie with Bourbon (Dairy-Free)](Baked_or_Sweets/Orange_Chocolate_Pecan_Pie_with_Bourbon.md)
+- [Whey Protein Banana Oat Muffins](Baked_or_Sweets/Whey_Protein_Banana_Oat_Muffins.md)
 
 #### Breads
 - [Butternut Squash Challah](Bread/Butternut_Squash_Challah.md)
