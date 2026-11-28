@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate a printable 5x7 photo-sized (5in x 7in) ingredients-only PDF recipe card
+Generate a printable 4x6 photo-sized (4in x 6in) ingredients-only PDF & JPEG recipe card
 with a QR code linking to the full recipe on Yolanda's YoloCookBlob GitHub Pages site.
 
 Zero external Python dependencies (uses Python stdlib + macOS Google Chrome headless).
@@ -515,18 +515,18 @@ def build_card_html(
     total_headings = sum(1 for h, _ in sections if h)
     density = total_items + total_headings * 1.6
 
-    # Adaptive typography & layout so everything fits cleanly on one 5x7 card
+    # Adaptive typography & layout so everything fits cleanly on one 4x6 card
     total_chars = sum(len(t) for _, items in sections for _, t in items)
-    use_two_cols = density > 14 or total_chars > 550
-    title_pt = 16.0 if len(title) <= 28 else (13.8 if len(title) <= 46 else 12.2)
-    if density <= 12 and total_chars <= 420:
-        font_pt, line_h, heading_pt = 10.6, 1.38, 9.8
-    elif density <= 20 and total_chars <= 750:
-        font_pt, line_h, heading_pt = 9.4, 1.32, 8.8
-    elif density <= 28 and total_chars <= 1150:
-        font_pt, line_h, heading_pt = 8.4, 1.26, 8.0
+    use_two_cols = density > 12 or total_chars > 460
+    title_pt = 13.8 if len(title) <= 26 else (12.0 if len(title) <= 44 else 10.6)
+    if density <= 10 and total_chars <= 360:
+        font_pt, line_h, heading_pt = 9.4, 1.34, 8.8
+    elif density <= 18 and total_chars <= 680:
+        font_pt, line_h, heading_pt = 8.4, 1.28, 7.9
+    elif density <= 26 and total_chars <= 1050:
+        font_pt, line_h, heading_pt = 7.4, 1.22, 7.1
     else:
-        font_pt, line_h, heading_pt = 7.8, 1.22, 7.6
+        font_pt, line_h, heading_pt = 6.8, 1.18, 6.7
 
     # Keep only concise yield/category metadata for the card header
     yield_or_cat = [
@@ -565,7 +565,7 @@ def build_card_html(
         sec_blocks.append("".join(parts))
 
     qr_svg = qr_to_svg(url)
-    cols_css = "column-count: 2; column-gap: 0.22in;" if use_two_cols else ""
+    cols_css = "column-count: 2; column-gap: 0.16in;" if use_two_cols else ""
 
     return f"""<!doctype html>
 <html lang="en">
@@ -574,7 +574,7 @@ def build_card_html(
 <title>{html.escape(title)} — Ingredients Card</title>
 <style>
   @page {{
-    size: 5in 7in;
+    size: 4in 6in;
     margin: 0;
   }}
   * {{
@@ -583,8 +583,8 @@ def build_card_html(
     padding: 0;
   }}
   html, body {{
-    width: 5in;
-    height: 7in;
+    width: 4in;
+    height: 6in;
     overflow: hidden;
     background: #FDFBF7;
     color: #2C241E;
@@ -593,9 +593,9 @@ def build_card_html(
     print-color-adjust: exact;
   }}
   .card {{
-    width: 5in;
-    height: 7in;
-    padding: 0.30in 0.32in 0.26in 0.32in;
+    width: 4in;
+    height: 6in;
+    padding: 0.24in 0.25in 0.22in 0.25in;
     display: flex;
     flex-direction: column;
     position: relative;
@@ -603,17 +603,17 @@ def build_card_html(
   .card::before {{
     content: "";
     position: absolute;
-    inset: 0.14in;
+    inset: 0.11in;
     border: 1px solid #DFD3C3;
-    border-radius: 6px;
+    border-radius: 5px;
     pointer-events: none;
   }}
   .header {{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.18in;
-    padding-bottom: 0.14in;
+    gap: 0.14in;
+    padding-bottom: 0.11in;
     border-bottom: 1.5px solid #C89F72;
   }}
   .header-text {{
@@ -621,12 +621,12 @@ def build_card_html(
     min-width: 0;
   }}
   .eyebrow {{
-    font-size: 7pt;
-    letter-spacing: 0.14em;
+    font-size: 6.2pt;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
     color: #9A6B3F;
     font-weight: 600;
-    margin-bottom: 0.04in;
+    margin-bottom: 0.03in;
   }}
   h1 {{
     font-family: Georgia, "Times New Roman", serif;
@@ -636,15 +636,16 @@ def build_card_html(
     font-weight: 700;
   }}
   .meta {{
-    margin-top: 0.05in;
-    font-size: 7.8pt;
+    margin-top: 0.04in;
+    font-size: 6.8pt;
     color: #6B5B4D;
+    line-height: 1.25;
   }}
   .thumb-wrap {{
-    width: 0.90in;
-    height: 0.90in;
+    width: 0.76in;
+    height: 0.76in;
     flex-shrink: 0;
-    border-radius: 8px;
+    border-radius: 7px;
     overflow: hidden;
     border: 1px solid #DFD3C3;
     background: #FBF7F0;
@@ -656,9 +657,9 @@ def build_card_html(
     display: block;
   }}
   .section-label {{
-    margin-top: 0.14in;
-    margin-bottom: 0.08in;
-    font-size: 7.5pt;
+    margin-top: 0.10in;
+    margin-bottom: 0.06in;
+    font-size: 6.8pt;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: #9A6B3F;
@@ -725,28 +726,28 @@ def build_card_html(
   }}
   .qr-inline {{
     break-inside: avoid;
-    margin-top: 0.14in;
-    padding-top: 0.10in;
+    margin-top: 0.10in;
+    padding-top: 0.08in;
     border-top: 0.8px solid #E2D6C5;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 0.06in;
+    gap: 0.05in;
   }}
   .qr-label {{
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 8.2pt;
+    font-size: 7.2pt;
     font-weight: 700;
     color: #5E4027;
   }}
   .qr-box {{
-    width: 0.96in;
-    height: 0.96in;
-    padding: 0.04in;
+    width: 0.84in;
+    height: 0.84in;
+    padding: 0.035in;
     background: #FFFFFF;
     border: 1px solid #DFD3C3;
-    border-radius: 6px;
+    border-radius: 5px;
   }}
   .qr-box svg {{
     width: 100%;
@@ -846,7 +847,7 @@ def render_pdf_and_jpeg(
                 f"Chrome PDF rendering failed (rc={res.returncode}): {res.stderr}"
             )
 
-        # 2. Render high-res 5x7 JPEG (480x672 CSS px @ 3x = 1440x2016 px, ~288 DPI)
+        # 2. Render high-res 4x6 JPEG (384x576 CSS px @ 3x = 1152x1728 px, ~288 DPI)
         if output_jpg is not None:
             output_jpg.parent.mkdir(parents=True, exist_ok=True)
             tmp_png = Path(tmpdir) / "card.png"
@@ -855,7 +856,7 @@ def render_pdf_and_jpeg(
                 "--headless=new",
                 "--disable-gpu",
                 "--hide-scrollbars",
-                "--window-size=480,672",
+                "--window-size=384,576",
                 "--force-device-scale-factor=3",
                 f"--screenshot={tmp_png.resolve()}",
                 file_url,
@@ -889,12 +890,12 @@ def render_pdf_and_jpeg(
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Generate a 5x7 printable ingredients-only PDF recipe card with QR code."
+        description="Generate a 4x6 printable ingredients-only PDF & JPEG recipe card with QR code."
     )
     parser.add_argument("--md", required=True, help="Path to the recipe Markdown file.")
     parser.add_argument(
         "--output",
-        help="Output PDF path (default: same folder as markdown, <Recipe_Name>_5x7.pdf).",
+        help="Output PDF path (default: same folder as markdown, <Recipe_Name>_4x6.pdf).",
     )
     parser.add_argument(
         "--jpg-output",
@@ -903,7 +904,7 @@ def main() -> int:
     parser.add_argument(
         "--no-jpg",
         action="store_true",
-        help="Skip generating the 5x7 JPEG version.",
+        help="Skip generating the 4x6 JPEG version.",
     )
     parser.add_argument(
         "--url",
@@ -949,7 +950,7 @@ def main() -> int:
     if args.output:
         output_pdf = Path(args.output).resolve()
     else:
-        output_pdf = md_path.parent / f"{md_path.stem}_5x7.pdf"
+        output_pdf = md_path.parent / f"{md_path.stem}_4x6.pdf"
 
     if args.no_jpg:
         output_jpg = None
@@ -966,9 +967,9 @@ def main() -> int:
         image_path=img_path,
     )
     render_pdf_and_jpeg(html_content, output_pdf, output_jpg)
-    print(f"Generated 5x7 recipe card PDF: {output_pdf}")
+    print(f"Generated 4x6 recipe card PDF: {output_pdf}")
     if output_jpg is not None:
-        print(f"Generated 5x7 recipe card JPEG: {output_jpg}")
+        print(f"Generated 4x6 recipe card JPEG: {output_jpg}")
     print(f"QR code URL: {url}")
     return 0
 
