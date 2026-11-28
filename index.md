@@ -38,6 +38,7 @@
 - [Creamy Tomato Basil Pasta Sauce](Sauces/Creamy_Tomato_Basil_Pasta_Sauce.md)
 - [Cranberry Orange Spread](Sauces/Cranberry_Orange_Spread.md)
 - [Lava Sauce (for sushi rolls)](Sauces/Lava_Sauce.md)
+- [Tzatziki](Sauces/Tzatziki.md)
 
 #### Pickled
 - [Yolo's Modified Napa Cabbage Kimchi](Pickled/Yolo_Napa_Cabbage_Kimchi.MD)
