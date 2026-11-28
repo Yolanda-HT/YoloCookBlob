@@ -74,11 +74,12 @@ If the user provided a picture of the dish:
 1. Invoke the `image-generator` subagent to create a polished, highly
    appetizing, hand-painted watercolor-and-ink editorial cookbook **illustrative
    version** of the provided dish photo:
-   - Keep the dish recognizable (its composition, signature shapes/colors, and
-     plating), while **reducing imperfect or messy details** from the raw photo
-     (smooth out cracks, uneven edges, stray crumbs, blemishes, or background
-     clutter) so the food looks bakery-fresh, luscious, and mouthwatering on a
-     clean warm-cream background.
+   - **Faithfully preserve** intentional decorative shapes, piped designs,
+     garnishes, and signature plating details from the photo.
+   - Smooth out only **unintentional imperfections** (surface cracks, rough
+     patches, uneven edges, stray crumbs, harsh lighting, or background clutter)
+     so the food looks bakery-fresh, luscious, and mouthwatering on a clean
+     warm-cream background.
 2. Save the generated illustration to:
    `/Users/yolandatiao/1_Repos/YoloCookBlob/assets/images/<Recipe_Slug>_illustration.jpg`
    (or `.png`, matching the generated file format).

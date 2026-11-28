@@ -520,13 +520,13 @@ def build_card_html(
     use_two_cols = density > 14 or total_chars > 550
     title_pt = 16.0 if len(title) <= 28 else (13.8 if len(title) <= 46 else 12.2)
     if density <= 12 and total_chars <= 420:
-        font_pt, line_h, heading_pt = 9.6, 1.36, 9.0
+        font_pt, line_h, heading_pt = 10.6, 1.38, 9.8
     elif density <= 20 and total_chars <= 750:
-        font_pt, line_h, heading_pt = 8.4, 1.28, 8.0
+        font_pt, line_h, heading_pt = 9.4, 1.32, 8.8
     elif density <= 28 and total_chars <= 1150:
-        font_pt, line_h, heading_pt = 7.4, 1.22, 7.2
+        font_pt, line_h, heading_pt = 8.4, 1.26, 8.0
     else:
-        font_pt, line_h, heading_pt = 6.7, 1.16, 6.7
+        font_pt, line_h, heading_pt = 7.8, 1.22, 7.6
 
     # Keep only concise yield/category metadata for the card header
     yield_or_cat = [
@@ -565,7 +565,6 @@ def build_card_html(
         sec_blocks.append("".join(parts))
 
     qr_svg = qr_to_svg(url)
-    short_url = url.replace("https://", "")
     cols_css = "column-count: 2; column-gap: 0.22in;" if use_two_cols else ""
 
     return f"""<!doctype html>
@@ -724,42 +723,26 @@ def build_card_html(
   .ing-qty {{
     color: #5A4D41;
   }}
-  .footer {{
-    margin-top: 0.10in;
-    padding-top: 0.11in;
-    border-top: 1px solid #DFD3C3;
+  .qr-inline {{
+    break-inside: avoid;
+    margin-top: 0.14in;
+    padding-top: 0.10in;
+    border-top: 0.8px solid #E2D6C5;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.16in;
+    text-align: center;
+    gap: 0.06in;
   }}
-  .footer-copy {{
-    flex: 1;
-    min-width: 0;
-  }}
-  .footer-cta {{
+  .qr-label {{
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 9.2pt;
+    font-size: 8.2pt;
     font-weight: 700;
-    color: #2C241E;
-    margin-bottom: 0.03in;
-  }}
-  .footer-sub {{
-    font-size: 7.4pt;
-    color: #6B5B4D;
-    line-height: 1.3;
-  }}
-  .footer-url {{
-    margin-top: 0.04in;
-    font-size: 6.4pt;
-    color: #9A6B3F;
-    word-break: break-all;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #5E4027;
   }}
   .qr-box {{
-    width: 0.92in;
-    height: 0.92in;
-    flex-shrink: 0;
+    width: 0.96in;
+    height: 0.96in;
     padding: 0.04in;
     background: #FFFFFF;
     border: 1px solid #DFD3C3;
@@ -776,7 +759,7 @@ def build_card_html(
   <div class="card">
     <div class="header">
       <div class="header-text">
-        <div class="eyebrow">Yolanda&rsquo;s Food Blog &bull; Ingredients Card</div>
+        <div class="eyebrow">Yolofoodblob Ingredients Card</div>
         <h1>{html.escape(title)}</h1>
         {meta_html}
       </div>
@@ -785,14 +768,10 @@ def build_card_html(
     <div class="section-label">Ingredients</div>
     <div class="ingredients">
       {"".join(sec_blocks)}
-    </div>
-    <div class="footer">
-      <div class="footer-copy">
-        <div class="footer-cta">Scan for Full Recipe &amp; Steps</div>
-        <div class="footer-sub">Point your camera at the QR code to open the complete instructions &amp; notes on YoloCookBlob.</div>
-        <div class="footer-url">{html.escape(short_url)}</div>
+      <div class="qr-inline">
+        <div class="qr-label">Scan for Full Recipe &amp; Steps</div>
+        <div class="qr-box">{qr_svg}</div>
       </div>
-      <div class="qr-box">{qr_svg}</div>
     </div>
   </div>
   <script>
